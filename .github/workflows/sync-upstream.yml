@@ -6,7 +6,7 @@ on:
   workflow_dispatch:
 
 permissions:
-  contents: write
+  contents: read
 
 concurrency:
   group: sync-upstream
@@ -15,27 +15,38 @@ concurrency:
 jobs:
   sync:
     runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    outputs:
+      changed: ${{ steps.merge.outputs.changed }}
     steps:
       - uses: actions/checkout@v4
         with:
           fetch-depth: 0
 
       - name: Merge upstream, keeping this fork's Japanese resources
+        id: merge
         run: |
           set -euo pipefail
-          JA_PATHS="shared/src/commonMain/composeResources/values-ja/strings.xml shared/src/commonMain/composeResources/values-ja/strings_meld.xml fastlane/metadata/android/ja-JP/title.txt fastlane/metadata/android/ja-JP/short_description.txt fastlane/metadata/android/ja-JP/full_description.txt"
+          JA_PATHS="shared/src/commonMain/composeResources/values-ja/strings.xml shared/src/commonMain/composeResources/values-ja/strings_meld.xml fastlane/metadata/android/ja-JP/title.txt fastlane/metadata/android/ja-JP/short_description.txt fastlane/metadata/android/ja-JP/full_description.txt README.md"
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git remote add upstream https://github.com/FrancescoGrazioso/Meld.git
-          git fetch upstream main
-          if git merge-base --is-ancestor upstream/main HEAD; then
-            echo "Already up to date with upstream."
+          # Follow upstream release tags only, not every commit on main.
+          git fetch upstream 'refs/tags/v*:refs/upstream-tags/v*'
+          TAG="$(git for-each-ref --sort=-v:refname --format='%(refname:short)' refs/upstream-tags | head -n 1)"
+          TAG="${TAG#upstream-tags/}"
+          test -n "$TAG" || { echo "No upstream version tag found."; echo "changed=false" >> "$GITHUB_OUTPUT"; exit 0; }
+          echo "Latest upstream tag: $TAG"
+          if git merge-base --is-ancestor "refs/upstream-tags/$TAG" HEAD; then
+            echo "Tag $TAG is already included; nothing to release."
+            echo "changed=false" >> "$GITHUB_OUTPUT"
             exit 0
           fi
           PRE="$(git rev-parse HEAD)"
           # -X ours prefers this fork's side in conflicting hunks. The fork only
           # changes Japanese resources, so conflicts can only occur there.
-          git merge --no-commit --no-ff -X ours upstream/main || true
+          git merge --no-commit --no-ff -X ours "refs/upstream-tags/$TAG" || true
           # Resolve anything still unmerged in favour of this fork.
           git diff --name-only --diff-filter=U | while read -r f; do
             git checkout --ours -- "$f" || git rm -f -- "$f"
@@ -49,5 +60,14 @@ jobs:
           rm -rf .github/workflows
           git checkout "$PRE" -- .github/workflows
           git add -A
-          git commit -m "chore: sync upstream (keep Japanese resources)"
+          git commit -m "chore: sync upstream $TAG (keep Japanese resources)"
           git push origin HEAD:main
+          echo "changed=true" >> "$GITHUB_OUTPUT"
+
+  build:
+    needs: sync
+    if: needs.sync.outputs.changed == 'true'
+    permissions:
+      contents: write
+    uses: ./.github/workflows/build-ja-release.yml
+    secrets: inherit

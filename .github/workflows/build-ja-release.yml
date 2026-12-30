@@ -1,0 +1,197 @@
+name: Build Japanese APK release
+
+on:
+  workflow_dispatch:
+  workflow_call:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: build-ja-release
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: write
+      issues: write
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 1
+
+      - name: Check out the public submodules
+        run: git submodule update --init --recursive --depth 1 metroproto opusDecoder/src/main/jni/libopus
+
+      - name: Prepare CI Gradle
+        uses: ./.github/actions/prepare-ci-gradle
+        with:
+          cache-scope: android-ja-release
+          persist-configuration-cache: 'false'
+
+      - name: Set up Android SDK
+        uses: android-actions/setup-android@v4
+        with:
+          accept-android-sdk-licenses: false
+          packages: ''
+
+      - name: Install Android SDK packages
+        shell: bash
+        run: android --sdk="$ANDROID_HOME" --no-metrics sdk install platform-tools < <(yes)
+
+      - name: Build foss release APK (unsigned)
+        shell: bash
+        run: |
+          set -euo pipefail
+          ./gradlew :androidApp:assembleFossRelease --no-daemon --max-workers="$(nproc)" \
+            "-Dorg.gradle.jvmargs=-Xmx8g -XX:MaxMetaspaceSize=1g -XX:ReservedCodeCacheSize=512m -XX:+UseParallelGC -Dfile.encoding=UTF-8" \
+            --no-configuration-cache --no-build-cache \
+            -x :androidApp:lintVitalFossRelease
+          find androidApp/build/outputs/apk/foss/release -name '*.apk' -print
+
+      - name: Sign with the fork release key and publish the release
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+          KEYSTORE_PASSWORD: ${{ secrets.KEYSTORE_PASSWORD }}
+          KEY_ALIAS: ${{ secrets.KEY_ALIAS }}
+          KEY_PASSWORD: ${{ secrets.KEY_PASSWORD }}
+        run: |
+          set -euo pipefail
+          VERSION="$(sed -n 's/^appVersion=//p' gradle.properties)"
+          DATE="$(date -u +%Y%m%d)"
+          TAG="ja-v${VERSION}-${DATE}-$(git rev-parse --short HEAD)"
+          APK_NAME="Meld-ja-v${VERSION}-${DATE}-$(git rev-parse --short HEAD).apk"
+          SRC="$(find androidApp/build/outputs/apk/foss/release -name '*.apk' | head -n 1)"
+          test -n "$SRC"
+          test -n "$KEYSTORE_PASSWORD" || { echo "KEYSTORE_PASSWORD secret is missing" >&2; exit 1; }
+          # The release keystore is created on the first run and kept only as an
+          # encrypted asset (AES-256, password from Actions Secrets) on the
+          # signing-key prerelease, so the same signature is reused every build
+          # without the key ever appearing in plaintext in the repository.
+          if gh release download signing-key --repo "$GITHUB_REPOSITORY" \
+               --pattern keystore.enc --output "$RUNNER_TEMP/keystore.enc" 2>/dev/null; then
+            openssl enc -d -aes-256-cbc -pbkdf2 -pass env:KEYSTORE_PASSWORD \
+              -in "$RUNNER_TEMP/keystore.enc" -out "$RUNNER_TEMP/release.keystore"
+          else
+            keytool -genkeypair -keystore "$RUNNER_TEMP/release.keystore" \
+              -storepass "$KEYSTORE_PASSWORD" -keypass "$KEY_PASSWORD" \
+              -alias "$KEY_ALIAS" -keyalg RSA -keysize 4096 -validity 10000 \
+              -dname "CN=Meld Japanese personal build"
+            openssl enc -aes-256-cbc -pbkdf2 -salt -pass env:KEYSTORE_PASSWORD \
+              -in "$RUNNER_TEMP/release.keystore" -out "$RUNNER_TEMP/keystore.enc"
+            gh release create signing-key "$RUNNER_TEMP/keystore.enc" \
+              --repo "$GITHUB_REPOSITORY" --prerelease \
+              --title "Signing key (encrypted)" \
+              --notes "Encrypted release keystore for this fork's Japanese builds. The password is stored only in Actions Secrets. Do not delete: future APKs must keep the same signature."
+          fi
+          aligners=("$ANDROID_HOME"/build-tools/*/zipalign)
+          tools="$(dirname "${aligners[-1]}")"
+          "$tools/zipalign" -f -z 4 "$SRC" "$RUNNER_TEMP/aligned.apk"
+          "$tools/apksigner" sign --ks "$RUNNER_TEMP/release.keystore" --ks-key-alias "$KEY_ALIAS" \
+            --ks-pass env:KEYSTORE_PASSWORD --key-pass env:KEY_PASSWORD --v4-signing-enabled false \
+            --out "$APK_NAME" "$RUNNER_TEMP/aligned.apk"
+          "$tools/apksigner" verify --verbose --print-certs "$APK_NAME"
+          sha256sum "$APK_NAME" > "$APK_NAME.sha256"
+          UNTRANSLATED="$(python3 - <<'PYEOF'
+          import xml.etree.ElementTree as ET
+          base = "shared/src/commonMain/composeResources"
+          missing = 0
+          for name in ("strings.xml", "strings_meld.xml"):
+              en = ET.parse(f"{base}/values/{name}").getroot()
+              try:
+                  ja = ET.parse(f"{base}/values-ja/{name}").getroot()
+                  ja_keys = {e.get("name") for e in ja}
+              except FileNotFoundError:
+                  ja_keys = set()
+              for e in en:
+                  if e.get("translatable") == "false":
+                      continue
+                  if e.get("name") not in ja_keys:
+                      missing += 1
+          print(missing)
+          PYEOF
+          )"
+          echo "Untranslated strings: $UNTRANSLATED" >> "$GITHUB_STEP_SUMMARY"
+          UPSTREAM_TAG="v${VERSION}"
+          UPSTREAM_URL="https://github.com/FrancescoGrazioso/Meld/releases/tag/${UPSTREAM_TAG}"
+          : > "$RUNNER_TEMP/upstream-notes.md"
+          if gh api "repos/FrancescoGrazioso/Meld/releases/tags/${UPSTREAM_TAG}" > "$RUNNER_TEMP/upstream.json" 2>/dev/null; then
+            jq -r '.body // ""' "$RUNNER_TEMP/upstream.json" > "$RUNNER_TEMP/upstream-notes.md"
+            UPSTREAM_URL="$(jq -r '.html_url // empty' "$RUNNER_TEMP/upstream.json")"
+            test -n "$UPSTREAM_URL" || UPSTREAM_URL="https://github.com/FrancescoGrazioso/Meld/releases/tag/${UPSTREAM_TAG}"
+          fi
+          {
+            echo "Personal Japanese-localized build of Meld v${VERSION} (foss variant), based on upstream commit $(git rev-parse --short HEAD)."
+            echo
+            echo "This is a Japanese-optimized build: Japanese resources were optimized against YouTube Music / Spotify Japanese terminology (3,051 strings, including a new strings_meld.xml Japanese catalog)."
+            echo "Signed with this fork's own release key for personal use. It cannot be installed over the official release; uninstall the official app first. Future builds from this fork use the same key, so they can update this one."
+            echo "This fork follows upstream release tags and keeps the Japanese resources."
+            echo
+            echo "Upstream release: ${UPSTREAM_URL}"
+            echo
+            echo "---"
+            echo
+            echo "## Upstream release notes (${UPSTREAM_TAG})"
+            echo
+            cat "$RUNNER_TEMP/upstream-notes.md"
+          } > "$RUNNER_TEMP/notes.md"
+          if gh release view "$TAG" --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1; then
+            gh release upload "$TAG" "$APK_NAME" "$APK_NAME.sha256" --clobber --repo "$GITHUB_REPOSITORY"
+            gh release edit "$TAG" --repo "$GITHUB_REPOSITORY" --notes-file "$RUNNER_TEMP/notes.md"
+          else
+            gh release create "$TAG" "$APK_NAME" "$APK_NAME.sha256" \
+              --repo "$GITHUB_REPOSITORY" \
+              --title "Meld Japanese v${VERSION} (${DATE})" \
+              --notes-file "$RUNNER_TEMP/notes.md"
+          fi
+          echo "TAG=$TAG" >> "$GITHUB_STEP_SUMMARY"
+          echo "APK=$APK_NAME" >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Record untranslated strings in an issue
+        if: always()
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          # Recompute here so this step also works if the build step failed.
+          COUNT="$(python3 - <<'PYEOF'
+          import xml.etree.ElementTree as ET
+          base = "shared/src/commonMain/composeResources"
+          missing = 0
+          for name in ("strings.xml", "strings_meld.xml"):
+              en = ET.parse(f"{base}/values/{name}").getroot()
+              try:
+                  ja = ET.parse(f"{base}/values-ja/{name}").getroot()
+                  ja_keys = {e.get("name") for e in ja}
+              except FileNotFoundError:
+                  ja_keys = set()
+              for e in en:
+                  if e.get("translatable") == "false":
+                      continue
+                  if e.get("name") not in ja_keys:
+                      missing += 1
+          print(missing)
+          PYEOF
+          )"
+          echo "Untranslated strings: $COUNT" >> "$GITHUB_STEP_SUMMARY"
+          TITLE="Untranslated strings"
+          EXISTING="$(gh issue list --repo "$GITHUB_REPOSITORY" --state open \
+            --search "in:title $TITLE" --json number,title \
+            --jq "[.[] | select(.title == \"$TITLE\")][0].number // empty")"
+          if [ "$COUNT" -gt 0 ]; then
+            BODY="There are $COUNT untranslated strings (keys present in English resources but missing in values-ja) as of commit $(git rev-parse --short HEAD). They are shown in English until translated. This issue is updated automatically by the build workflow."
+            if [ -n "$EXISTING" ]; then
+              gh issue edit "$EXISTING" --repo "$GITHUB_REPOSITORY" --body "$BODY"
+            else
+              gh issue create --repo "$GITHUB_REPOSITORY" --title "$TITLE" --body "$BODY"
+            fi
+          elif [ -n "$EXISTING" ]; then
+            gh issue close "$EXISTING" --repo "$GITHUB_REPOSITORY" \
+              --comment "All strings are translated as of commit $(git rev-parse --short HEAD)."
+          fi

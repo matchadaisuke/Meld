@@ -1,0 +1,53 @@
+name: Sync upstream
+
+on:
+  schedule:
+    - cron: "17 3 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: sync-upstream
+  cancel-in-progress: false
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Merge upstream, keeping this fork's Japanese resources
+        run: |
+          set -euo pipefail
+          JA_PATHS="shared/src/commonMain/composeResources/values-ja/strings.xml shared/src/commonMain/composeResources/values-ja/strings_meld.xml fastlane/metadata/android/ja-JP/title.txt fastlane/metadata/android/ja-JP/short_description.txt fastlane/metadata/android/ja-JP/full_description.txt"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git remote add upstream https://github.com/FrancescoGrazioso/Meld.git
+          git fetch upstream main
+          if git merge-base --is-ancestor upstream/main HEAD; then
+            echo "Already up to date with upstream."
+            exit 0
+          fi
+          PRE="$(git rev-parse HEAD)"
+          # -X ours prefers this fork's side in conflicting hunks. The fork only
+          # changes Japanese resources, so conflicts can only occur there.
+          git merge --no-commit --no-ff -X ours upstream/main || true
+          # Resolve anything still unmerged in favour of this fork.
+          git diff --name-only --diff-filter=U | while read -r f; do
+            git checkout --ours -- "$f" || git rm -f -- "$f"
+          done
+          # Restore the Japanese resources exactly as they were before the merge,
+          # even where upstream changes merged cleanly.
+          git checkout "$PRE" -- $JA_PATHS
+          # Keep this fork's workflows as-is: the default GITHUB_TOKEN cannot
+          # push changes to workflow files, so taking upstream workflow
+          # changes would make the push fail and stop future syncs.
+          rm -rf .github/workflows
+          git checkout "$PRE" -- .github/workflows
+          git add -A
+          git commit -m "chore: sync upstream (keep Japanese resources)"
+          git push origin HEAD:main

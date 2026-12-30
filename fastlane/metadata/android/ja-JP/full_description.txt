@@ -1,16 +1,16 @@
-- Blazingly fast interruption-free YouTube Music playback
-- YouTube Music login support, logged-out users can also enjoy the app
-- Material 3 Expressive design
-- Discord Rich Presence, Scrobbling thru Last.fm and Listenbrainz
-- No ads
-- Listen Together with other people online in real-time
-- Casting to Google Cast, F-Cast, SONOS speakers, and over DLNA
-- Importing backups/playlists from 30+ other clients and 6 different services
-- Music recognition thru Shazam
-- Fast custom lyrics provider, lyrics translations and romanization
-- Translations in over 15 languages
-- Video playback support
-- Extensive content filtering options
-- Canvas from Apple Music, Spotify, and YouTube Music
-- Multiple player, thumbnail, miniplayer, and background types to choose from
-- ... and much more!
+- 高速で途切れないYouTube Music再生
+- YouTube Musicログインに対応。ログインしなくても利用できます
+- Material 3 Expressiveデザイン
+- Discord Rich Presence、Last.fmとListenBrainzへのスクロブリング
+- 広告なし
+- オンラインでリアルタイムに一緒に聴く機能
+- Google Cast、F-Cast、SONOSスピーカー、DLNAへのキャスト
+- 30以上のクライアントと6つのサービスからバックアップ／プレイリストをインポート
+- Shazamによる曲の特定
+- 高速な独自歌詞プロバイダー、歌詞の翻訳とローマ字表記
+- 15以上の言語に対応
+- 動画再生に対応
+- 豊富なコンテンツフィルター
+- Apple Music、Spotify、YouTube MusicのCanvas
+- プレーヤー、サムネイル、ミニプレーヤー、背景の種類を選べます
+- ほかにも多数の機能があります

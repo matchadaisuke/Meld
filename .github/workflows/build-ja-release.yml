@@ -63,7 +63,7 @@ jobs:
         run: |
           set -euo pipefail
           VERSION="$(sed -n 's/^appVersion=//p' gradle.properties)"
-          DATE="$(date -u +%Y%m%d)"
+          DATE="$(date -u +%Y%m%d-%H%M)"
           TAG="ja-v${VERSION}-${DATE}-$(git rev-parse --short HEAD)"
           APK_NAME="Meld-ja-v${VERSION}-${DATE}-$(git rev-parse --short HEAD).apk"
           SRC="$(find androidApp/build/outputs/apk/foss/release -name '*.apk' | head -n 1)"

@@ -47,7 +47,7 @@
     <string name="retry">再試行</string>
     <string name="shuffle">シャッフル</string>
     <string name="reset">リセット</string>
-    <string name="settings_reset_to_default">デフォルトにリセット</string>
+    <string name="settings_reset_to_default">デフォルトに戻す</string>
     <string name="mix">ミックス</string>
     <string name="details">詳細</string>
     <string name="edit">編集</string>
@@ -264,7 +264,7 @@
     <string name="play_music_videos">ミュージックビデオを再生</string>
     <string name="player_canvas_desc">利用できる場合は、拡張プレーヤーの背景でSpotifyとYouTube Canvasの動画を再生します。ストレージとモバイルデータ通信量を多く使います。</string>
     <string name="enable_animated_covers">アニメーションカバー</string>
-    <string name="disable_animated_artwork_on_mobile_data">モバイルデータで動くアートワークを無効化</string>
+    <string name="disable_animated_artwork_on_mobile_data">モバイルデータで動くアートワークをオフ</string>
     <string name="disable_animated_artwork_on_mobile_data_desc">モバイルデータ通信時には、アニメーションがキャッシュされている場合でも静止画を表示します</string>
     <string name="enable_animated_covers_desc">利用可能な場合、SpotifyとApple Musicのアニメーションカバーを表示します。ストレージとモバイルデータの使用量が増えます。</string>
     <string name="pause_listen_history">再生履歴の記録を停止</string>
@@ -304,7 +304,7 @@
     <string name="hide_from_library">ライブラリで非表示</string>
     <string name="hide_from_library_local">この端末で非表示</string>
     <string name="hide_explicit">露骨な表現のコンテンツを非表示</string>
-    <string name="hide_explicit_desc">露骨な表現の曲を、ブラウズ、検索、再生から非表示にします</string>
+    <string name="hide_explicit_desc">露骨な表現の曲を、閲覧、検索、再生から非表示にします</string>
     <string name="explicit_only">露骨な表現の曲のみ</string>
     <string name="explicit_only_desc">露骨な表現のマークがない曲を非表示にします</string>
     <string name="action_backup">バックアップ</string>
@@ -353,7 +353,7 @@
     <string name="discord_error_denied">Discordに認証を拒否されました。</string>
     <string name="discord_error_connection_failed">Discordに接続できませんでした。Meldが自動で再試行します。</string>
     <string name="discord_error_no_browser">Discordの認証を開けるアプリがありません。</string>
-    <string name="discord_browsing">ブラウズ中</string>
+    <string name="discord_browsing">閲覧中</string>
     <string name="discord_error_token_exchange_failed">トークンの交換に失敗しました。もう一度お試しください。</string>
     <string name="discord_error_token_refresh_failed">トークンの更新に失敗しました。もう一度ログインしてください。</string>
     <string name="discord_error_invalid_scope">スコープが無効です。もう一度ログインしてください。</string>
@@ -382,7 +382,7 @@
     <string name="settings_sound">サウンド</string>
     <string name="track_transition_fade_desc">現在の曲から次の曲へ滑らかにフェードします</string>
     <string name="settings_content_title">コンテンツ</string>
-    <string name="settings_content_description">言語、フィード、発見</string>
+    <string name="settings_content_description">言語、表示、探索</string>
     <string name="settings_lyrics_description">歌詞の取得と翻訳</string>
     <string name="settings_privacy_security">プライバシーとセキュリティ</string>
     <string name="settings_privacy_description">履歴、スクリーンショットの制限</string>
@@ -526,7 +526,7 @@
     <string name="appearance_show_top_playlist">「トップ」プレイリスト</string>
     <string name="appearance_show_uploaded_playlist">「アップロード済み」プレイリスト</string>
     <string name="appearance_show_cached_playlist">「キャッシュ済み」プレイリスト</string>
-    <string name="player_settings_title">プレーヤーとオーディオ</string>
+    <string name="player_settings_title">再生と音声</string>
     <string name="lyrics_settings_title">歌詞</string>
     <string name="open_lyrics_settings">歌詞の設定</string>
     <string name="sources">ソース</string>
@@ -560,7 +560,7 @@
     <string name="lyrics_show_on_player">現在の歌詞行</string>
     <string name="lyrics_show_on_player_desc">現在の歌詞行をプレーヤーに表示します</string>
     <string name="lyrics_active_line_above_artwork">アートワークの上に歌詞</string>
-    <string name="lyrics_active_line_above_artwork_desc">現在の歌詞行をアルバムアートの下ではなく上に表示します</string>
+    <string name="lyrics_active_line_above_artwork_desc">現在の歌詞行をジャケットの下ではなく上に表示します</string>
     <string name="lyrics_display">表示</string>
     <string name="lyrics_accessibility">ユーザー補助</string>
     <string name="lyrics_active_by_real_timing">タイムスタンプで歌詞をハイライト</string>
@@ -731,7 +731,7 @@
     <string name="teal_connect_title">teal.fmを接続</string>
     <string name="teal_handle">ハンドル</string>
     <string name="teal_app_password">アプリパスワード</string>
-    <string name="teal_public_notice">teal.fmは再生履歴をあなたのアカウントに保存し、誰でも見ることができます。</string>
+    <string name="teal_public_notice">teal.fmは再生履歴を自分のアカウントに保存し、誰でも見ることができます。</string>
     <string name="teal_invalid_credentials">ハンドルとアプリパスワードを確認してください</string>
     <string name="restore_database_incompatible">このバックアップはデータベースバージョン%1$dを使用していますが、このアプリが対応しているのはバージョン%2$dまでです。Meldをアップデートして、もう一度お試しください。</string>
     <string name="restore_failed_detail">バックアップの復元中にエラーが発生しました（%1$s）。\n\n理由：%2$s</string>
@@ -767,7 +767,7 @@
     <string name="listen_together_entry_subtitle">友達とリアルタイムで音楽を聴けます。</string>
     <string name="listen_together_description">友達とリアルタイムで音楽を聴けます。ルームを作成してホストになるか、コードを使って既存のルームに参加してください。</string>
     <string name="listen_together_host_card_title">ルームをホスト</string>
-    <string name="listen_together_host_card_desc">セッションを開始してコードを共有します。友達はあなたが再生する曲をリアルタイムで聴けます。</string>
+    <string name="listen_together_host_card_desc">セッションを開始してコードを共有します。友達は再生中の曲をリアルタイムで聴けます。</string>
     <string name="listen_together_join_tab">参加</string>
     <string name="listen_together_enter_code_title">ルームコードを入力</string>
     <string name="listen_together_enter_code_hint">友達に8文字のコードを聞いてください。</string>
@@ -807,7 +807,7 @@
     <string name="slider_track_thickness">スライダーの太さ</string>
     <string name="playback_speed">再生速度</string>
     <string name="equalizer">イコライザー</string>
-    <string name="adjust_audio_equalizer">オーディオイコライザーを調整</string>
+    <string name="adjust_audio_equalizer">イコライザーを調整</string>
     <plurals name="equalizer_profile_count">
         <item quantity="other">%1$d個のプロファイル</item>
     </plurals>
@@ -819,7 +819,7 @@
     <string name="eq_wizard">AutoEQウィザード</string>
     <string name="import_from_file">ファイルからインポート</string>
     <string name="wizard_no_models">モデルが見つかりません</string>
-    <string name="wizard_multiple_variants">複数のバリエーションがあります</string>
+    <string name="wizard_multiple_variants">複数の種類があります</string>
     <string name="equalizer_invalid_profile">このファイルはパラメトリックEQプロファイルではありません。</string>
     <string name="equalizer_autoeq_unavailable">AutoEQプロファイルを読み込めませんでした</string>
     <string name="queue_current_playing">現在の曲（再生中）</string>
@@ -871,7 +871,7 @@
     <string name="updates_install">インストール</string>
     <string name="updates_retry">再試行</string>
     <string name="updates_force_install">そのままインストール</string>
-    <string name="updates_available_title">Meld %1$sが利用可能です</string>
+    <string name="updates_available_title">Meld %1$sを利用できます</string>
     <string name="updates_available_message">「アップデート」をタップしてアップデートをダウンロードし、Androidのインストーラーに進んでください。</string>
     <string name="updates_changelog_preview">新機能</string>
     <string name="updates_pending_parenthetical">（アップデート保留中）</string>
@@ -998,7 +998,7 @@
     <string name="block_artist">アーティストをブロック</string>
     <string name="blurred_artwork">ぼかしたアートワーク</string>
     <string name="liquid">リキッド</string>
-    <string name="browse">ブラウズ</string>
+    <string name="browse">探索</string>
     <string name="cached_audio">キャッシュ済み音声</string>
     <string name="choose_lyrics">歌詞プロバイダーを選択</string>
     <string name="clear_recent_from_searches_question">最近の検索から曲を消去しますか？</string>
@@ -1215,7 +1215,7 @@
     <string name="switch_youtube_channel">YouTubeチャンネルを切り替え</string>
     <string name="skip">スキップ</string>
     <string name="skipped_duplicate">重複をスキップしました</string>
-    <string name="small_album_art">小さいアルバムアート</string>
+    <string name="small_album_art">小さいジャケット</string>
     <string name="solid_black">黒一色</string>
     <string name="song_already_in_playlist">%1$sはすでにこのプレイリストに入っています。</string>
     <string name="song_already_in_named_playlist">%1$sはすでに%2$sに入っています。</string>
@@ -1258,8 +1258,8 @@
     <string name="top_results">トップの検索結果</string>
     <string name="total_listening">合計再生時間</string>
     <string name="total_time_listening">合計再生時間</string>
-    <string name="track">トラック</string>
-    <string name="tracks">トラック</string>
+    <string name="track">曲</string>
+    <string name="tracks">曲</string>
     <string name="theme_mode_dark">ダーク</string>
     <string name="theme_mode_light">ライト</string>
     <string name="tv_sign_in_warning">Googleのログイン画面はリモコンでは操作しにくい場合があります。方向キーで入力欄に移動できない場合は、キーボードやマウスを接続してください。</string>
@@ -1375,7 +1375,7 @@
     <string name="seek_seconds_addup">段階的シーク</string>
     <string name="seek_seconds_addup_desc">素早くシークを繰り返すたびにスキップ量を増やします</string>
     <string name="podcast_seek_on_skip">スキップ時にポッドキャストをシーク</string>
-    <string name="podcast_seek_on_skip_desc">ポッドキャストのエピソードでは、次へ・前へでトラックを切り替える代わりにシーク時間分だけ移動します。エピソードを切り替えるには、画面の次へ・前へを長押しするか、車載操作で素早く3回押してください。</string>
+    <string name="podcast_seek_on_skip_desc">ポッドキャストのエピソードでは、次の曲・前の曲で切り替える代わりにシーク時間分だけ移動します。エピソードを切り替えるには、画面の次の曲・前の曲を長押しするか、車載操作で素早く3回押してください。</string>
     <string name="podcast_skip_next_episode">次のエピソードにスキップ</string>
     <string name="podcast_skip_previous_episode">前のエピソードにスキップ</string>
     <string name="seek_feedback_description">%1$s、%2$s</string>
@@ -1418,7 +1418,7 @@
     <string name="collaboration_stop_description">共同編集者はこのプレイリストを編集できなくなり、招待リンクも使えなくなります。</string>
     <string name="collaboration_channel_required">YouTubeでは、チャンネルがあるアカウントでのみプレイリストを限定公開にできます。YouTubeでチャンネルを作成してから、もう一度試してください。</string>
     <string name="collaboration_join_title">このプレイリストに参加しますか？</string>
-    <string name="collaboration_join_description">曲の追加と削除ができます。他の共同編集者には、あなたのYouTubeの名前とプロフィール画像が表示されます。</string>
+    <string name="collaboration_join_description">曲の追加と削除ができます。他の共同編集者には、YouTubeの名前とプロフィール画像が表示されます。</string>
     <string name="collaboration_join_sign_in">このプレイリストの編集に招待されています。YouTube Musicにログインしてから、リンクをもう一度開いて参加してください。</string>
     <string name="collaboration_join">参加</string>
     <string name="collaboration_join_failed">プレイリストに参加できませんでした。招待リンクが無効になっている可能性があります。</string>
@@ -1449,9 +1449,9 @@
     <string name="pause_music_when_media_is_muted">メディアの音量がミュートのときに一時停止</string>
     <string name="pause_music_when_media_is_muted_desc">端末のメディア音量がミュートのときに再生を一時停止します。音量が戻ると再生を再開します。</string>
     <string name="resume_on_bluetooth_connect">Bluetooth接続時に再生を再開</string>
-    <string name="resume_on_bluetooth_connect_desc">プレーヤーの実行中にBluetoothオーディオ機器が接続されたら、一時停止中の再生を再開します。</string>
-    <string name="replace_system_previous_with_like">「前へ」を「高評価」に置き換える</string>
-    <string name="replace_system_previous_with_like_desc">Androidのメインのメディアコントロールに「高評価」を表示します。「前へ」は追加の操作に移動し、一部の端末では表示されない場合があります。</string>
+    <string name="resume_on_bluetooth_connect_desc">Bluetooth音声機器が接続されたら、一時停止中の再生を再開します。</string>
+    <string name="replace_system_previous_with_like">「前の曲」を「高評価」に置き換える</string>
+    <string name="replace_system_previous_with_like_desc">Androidのメインのメディアコントロールに「高評価」を表示します。「前の曲」は追加の操作に移動し、一部の端末では表示されない場合があります。</string>
     <string name="keep_screen_on">画面をオンのまま</string>
     <string name="keep_screen_on_both">%1$s + %2$s</string>
     <string name="beta_tag">[ベータ]</string>
@@ -1605,7 +1605,7 @@
     <string name="lyrics_always_show_background_lines">バックグラウンドボーカルを常に表示</string>
     <string name="lyrics_always_show_background_lines_description">メインの行が再生中でないときも、バックグラウンドボーカルを表示したままにします</string>
     <string name="error_title">エラー</string>
-    <string name="album_art">アルバムアート</string>
+    <string name="album_art">ジャケット</string>
     <string name="previous">前の曲</string>
     <string name="play_pause">再生/一時停止</string>
     <string name="next">次の曲</string>
@@ -1707,7 +1707,7 @@
     <string name="restore_confirm_message">アプリのデータをバックアップから復元します。</string>
     <string name="uploading">アップロード中…</string>
     <string name="upload_failed">アップロードに失敗しました</string>
-    <string name="onboarding_welcome_description">初めて聴く前に、プライバシーとシステムの権限を設定しましょう。</string>
+    <string name="onboarding_welcome_description">初めて聴く前に、プライバシーとシステムの権限を設定してください。</string>
     <string name="onboarding_welcome_privacy_description">聴き始める前に、プライバシー設定を行いましょう。</string>
     <string name="onboarding_migration_title">v13のライブラリが見つかりました</string>
     <string name="onboarding_migration_description">単体版Meldのデータベースが見つかりました。プレイリスト、再生履歴、高評価、ライブラリのデータをそのまま移行できます。移行に失敗した場合は、元のデータベースを復元できます。</string>
@@ -1763,8 +1763,8 @@
     <string name="account_login_with_token_hint">タップしてトークンを表示または編集</string>
     <string name="account_downloading_update">v%1$sをダウンロード中</string>
     <string name="account_downloading_nightly_update">ナイトリー版をダウンロード中</string>
-    <string name="account_update_available">v%1$sが利用可能</string>
-    <string name="account_nightly_update_available">新しいナイトリー版が利用可能</string>
+    <string name="account_update_available">v%1$sを利用できます</string>
+    <string name="account_nightly_update_available">新しいナイトリー版を利用できます</string>
     <string name="cd_playback_position">再生位置</string>
     <string name="cd_account_menu">アカウントメニュー</string>
     <string name="playback_error">再生エラー</string>
@@ -1816,10 +1816,10 @@
     <string name="settings_floating_search_description">検索をスポットライト形式のポップアップで開きます。</string>
     <string name="settings_system_window_frame">システムのウィンドウフレーム</string>
     <string name="settings_system_window_frame_description">カスタム装飾ではなくシステムのウィンドウフレームを使います。再起動が必要です。</string>
-    <string name="settings_disable_wayland_fix">Waylandのスケール補正を無効化</string>
+    <string name="settings_disable_wayland_fix">Waylandのスケール補正をオフ</string>
     <string name="settings_disable_wayland_fix_description">Waylandセッションでの自動スケール検出をオフにします。再起動が必要です。</string>
-    <string name="settings_crop_album_art">アルバムアートを切り抜く</string>
-    <string name="settings_crop_album_art_description">プレイヤー画面に合わせてアルバムアートを切り抜きます。</string>
+    <string name="settings_crop_album_art">ジャケットを切り抜く</string>
+    <string name="settings_crop_album_art_description">再生画面に合わせてジャケットを切り抜きます。</string>
     <string name="settings_solid">単色</string>
     <string name="settings_swap_player_controls">プレイヤーのボタンと曲情報を入れ替える</string>
     <string name="settings_swap_player_controls_description">プレイヤーの操作ボタンを中央に、曲情報を左に配置します。</string>
@@ -2899,10 +2899,10 @@
     <string name="wrapped_short">Wrapped</string>
     <string name="wrapped_cover_heading">再生ボタンを押しましたね。</string>
     <string name="wrapped_time_heading">よく過ごした時間</string>
-    <string name="wrapped_year">あなたの%1$s Wrapped</string>
+    <string name="wrapped_year">%1$s Wrapped</string>
     <string name="wrapped_chapter">%1$s/%2$s</string>
-    <string name="wrapped_summary">あなたの音楽の1年</string>
-    <string name="wrapped_empty">今年の再生履歴はまだ保存されていません。音楽を聴くか、YouTubeの履歴を同期してWrappedを作成しましょう。</string>
+    <string name="wrapped_summary">音楽の1年</string>
+    <string name="wrapped_empty">今年の再生履歴はまだ保存されていません。音楽を聴くか、YouTubeの履歴を同期するとWrappedを作成できます。</string>
     <string name="wrapped_measured_time">計測された再生時間</string>
     <string name="wrapped_time_coverage">再生時間が記録された%1$s回の再生をもとにしています（合計%2$s回中）。インポートした再生時間は不完全な場合があります。</string>
     <string name="wrapped_share_summary">まとめを共有</string>
@@ -2927,7 +2927,7 @@
     <string name="wrapped_longest_session">最長の再生セッション</string>
     <string name="wrapped_biggest_day">最も聴いた日</string>
     <string name="wrapped_home_title">%1$s Wrappedができました</string>
-    <string name="wrapped_home_body">あなたの音楽の1年を見て、共有しましょう。</string>
+    <string name="wrapped_home_body">音楽の1年を見て、共有できます。</string>
     <string name="wrapped_home_card_dismissed">%1$s Wrappedは12月31日まで統計で確認できます。</string>
     <string name="car_lights_title">カーライト</string>
     <string name="settings_car_lights_overview">Bluetooth経由でMagic CarLightにテーマカラーを送信</string>

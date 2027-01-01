@@ -45,7 +45,7 @@
     <string name="meld_spotify_empty_folder">このフォルダは空です。</string>
     <string name="meld_spotify_empty_tracks">ここには曲がありません。</string>
     <string name="meld_spotify_loaded_of_total">%2$d件中%1$d件を読み込みました。</string>
-    <string name="meld_spotify_item_unavailable">利用できないアイテム</string>
+    <string name="meld_spotify_item_unavailable">利用できない項目</string>
     <string name="meld_spotify_item_unavailable_description">エピソード、ローカルファイル、または削除された曲</string>
     <string name="meld_spotify_track_unavailable">Spotifyでは利用できません</string>
     <string name="meld_spotify_popular">人気</string>
@@ -124,7 +124,7 @@
     <string name="meld_spotify_version_current">現在再生中</string>
     <string name="meld_spotify_version_chosen">現在再生中（選択済み）</string>
     <string name="meld_spotify_version_automatic">自動で一致したものを使う</string>
-    <string name="meld_spotify_version_none">このトラックはYouTube Musicで見つかりませんでした。</string>
+    <string name="meld_spotify_version_none">この曲はYouTube Musicで見つかりませんでした。</string>
     <string name="meld_spotify_version_link">またはYouTubeリンクを貼り付け</string>
     <string name="meld_spotify_version_link_use">使用</string>
     <string name="meld_spotify_version_link_rejected">Meldで再生できるYouTube動画ではありません。</string>

@@ -51,10 +51,10 @@
     <string name="mix">ミックス</string>
     <string name="details">詳細</string>
     <string name="edit">編集</string>
-    <string name="start_radio">ラジオを開始</string>
+    <string name="start_radio">ミックスリストを開始</string>
     <string name="play">再生</string>
     <string name="pause">一時停止</string>
-    <string name="play_next">次の曲として再生</string>
+    <string name="play_next">次に再生</string>
     <string name="add_to_queue">キューに追加</string>
     <string name="add_to_library">ライブラリに追加</string>
     <string name="remove_from_library">ライブラリから削除</string>
@@ -74,7 +74,7 @@
     <plurals name="download_queue_pending">
         <item quantity="other">ダウンロードキュー（%1$d曲）</item>
     </plurals>
-    <string name="download_paused">一時停止</string>
+    <string name="download_paused">一時停止中</string>
     <string name="download_pause_all">すべて一時停止</string>
     <string name="download_resume_all">すべて再開</string>
     <string name="download_cancel_all">すべてキャンセル</string>
@@ -167,7 +167,7 @@
     <string name="sleep_timer_fade">フェードアウト</string>
     <string name="sleep_timer_fade_description">最後の1分間で音量を下げます。</string>
     <string name="sleep_timer_end_of_playlist_description">スリープタイマー: プレイリストの最後</string>
-    <string name="stopping_at_end_of_playlist">プレイリストの最後で停止します</string>
+    <string name="stopping_at_end_of_playlist">プレイリストの最後で停止</string>
     <string name="error_unknown">不明なエラー</string>
     <string name="external_activity_unavailable">この操作を開けるアプリがないか、アクセスが拒否されました。</string>
     <string name="action_like">高評価</string>
@@ -367,7 +367,7 @@
     <string name="discord_refresh_rpc_description">現在のプレゼンスをDiscordに再送信します</string>
     <string name="discord_refresh_rate_limited">少し待ってからもう一度更新してください</string>
     <string name="discord_refresh_error">プレゼンスの更新に失敗しました</string>
-    <string name="advanced">詳細</string>
+    <string name="advanced">詳細設定</string>
     <string name="integration_on">オン</string>
     <string name="integration_off">オフ</string>
     <string name="integration_on_account">オン · %1$s</string>
@@ -746,7 +746,7 @@
     <string name="restore_stage_applying_settings">復元した設定を適用中</string>
     <string name="restore_stage_restarting_app">アプリを再起動中</string>
     <string name="widget_playlists_description">ミニプレーヤーの操作付きプレイリストショートカット</string>
-    <string name="choose_something_below">以下から選択してください</string>
+    <string name="choose_something_below">以下から選択</string>
     <string name="content_filters_filtering">フィルタリング</string>
     <string name="hide_video_songs">動画の曲を非表示</string>
     <string name="hide_video_songs_desc">検索とプレイリストで曲の動画バージョンを非表示にします。</string>
@@ -889,7 +889,7 @@
     <string name="device_connect_title">デバイス接続</string>
     <string name="device_connect_summary">ローカルネットワーク上の信頼できるデバイスをペアリングします。接続は暗号化されます。</string>
     <string name="device_connect_beta">ベータ</string>
-    <string name="device_connect_enable">有効にする</string>
+    <string name="device_connect_enable">オンにする</string>
     <string name="device_connect_signed_out_pairing">ログインしていません。承認する前に、両方のデバイスでペアリングコードを確認してください。</string>
     <string name="copy_logs">ログをコピー</string>
     <string name="device_connect_name_label">デバイス名</string>
@@ -1052,7 +1052,7 @@
     <string name="exporting_collection">%1$sをエクスポート中</string>
     <string name="export_saved">エクスポートを保存しました</string>
     <string name="full_screen">全画面</string>
-    <string name="enter_fullscreen">全画面表示にする</string>
+    <string name="enter_fullscreen">全画面表示</string>
     <string name="hidden_item_type_auto">自動プレイリスト</string>
     <string name="hidden_item_type_other">その他</string>
     <string name="history_also_delete_from_youtube">YouTubeからも削除</string>
@@ -1198,7 +1198,7 @@
     <string name="search_recognized_songs">曲を検索</string>
     <string name="search_songs">曲を検索</string>
     <string name="search_episodes">エピソードを検索</string>
-    <string name="search_songs_artists_podcasts">曲、アーティスト、ポッドキャストを検索</string>
+    <string name="search_songs_artists_podcasts">曲、アルバム、アーティスト、ポッドキャストを検索</string>
     <string name="see_all">すべて表示</string>
     <string name="select_all">すべて選択</string>
     <string name="select_track_by_artist">%2$sの%1$sを選択</string>
@@ -1376,8 +1376,8 @@
     <string name="seek_seconds_addup_desc">素早くシークを繰り返すたびにスキップ量を増やします</string>
     <string name="podcast_seek_on_skip">スキップ時にポッドキャストをシーク</string>
     <string name="podcast_seek_on_skip_desc">ポッドキャストのエピソードでは、次へ・前へでトラックを切り替える代わりにシーク時間分だけ移動します。エピソードを切り替えるには、画面の次へ・前へを長押しするか、車載操作で素早く3回押してください。</string>
-    <string name="podcast_skip_next_episode">次のエピソードへスキップ</string>
-    <string name="podcast_skip_previous_episode">前のエピソードへスキップ</string>
+    <string name="podcast_skip_next_episode">次のエピソードにスキップ</string>
+    <string name="podcast_skip_previous_episode">前のエピソードにスキップ</string>
     <string name="seek_feedback_description">%1$s、%2$s</string>
     <string name="gradient">グラデーション</string>
     <string name="add_to_queue_before_upcoming">追加した曲を先に再生</string>
@@ -1431,7 +1431,7 @@
     <string name="clear_song_cache_dialog">キャッシュした曲をすべて消去しますか？</string>
     <string name="clear_image_cache_dialog">キャッシュした画像をすべて消去しますか？</string>
     <string name="clear_music_video_cache_dialog">キャッシュしたミュージックビデオの解像度をすべて消去しますか？</string>
-    <string name="disable">無効にする</string>
+    <string name="disable">オフにする</string>
     <string name="history_duration">履歴の保持期間</string>
     <string name="information">情報</string>
     <string name="description">説明</string>
@@ -1452,7 +1452,7 @@
     <string name="resume_on_bluetooth_connect_desc">プレーヤーの実行中にBluetoothオーディオ機器が接続されたら、一時停止中の再生を再開します。</string>
     <string name="replace_system_previous_with_like">「前へ」を「高評価」に置き換える</string>
     <string name="replace_system_previous_with_like_desc">Androidのメインのメディアコントロールに「高評価」を表示します。「前へ」は追加の操作に移動し、一部の端末では表示されない場合があります。</string>
-    <string name="keep_screen_on">画面をオンのままにする</string>
+    <string name="keep_screen_on">画面をオンのまま</string>
     <string name="keep_screen_on_both">%1$s + %2$s</string>
     <string name="beta_tag">[ベータ]</string>
     <string name="crossfade">クロスフェード</string>
@@ -1606,9 +1606,9 @@
     <string name="lyrics_always_show_background_lines_description">メインの行が再生中でないときも、バックグラウンドボーカルを表示したままにします</string>
     <string name="error_title">エラー</string>
     <string name="album_art">アルバムアート</string>
-    <string name="previous">前へ</string>
+    <string name="previous">前の曲</string>
     <string name="play_pause">再生/一時停止</string>
-    <string name="next">次へ</string>
+    <string name="next">次の曲</string>
     <string name="not_playing">再生中の曲はありません</string>
     <string name="tap_to_play">タップしてMeldを開く</string>
     <string name="widget_description">再生コントロール付きの音楽プレーヤーウィジェット</string>
@@ -1881,7 +1881,7 @@
     <string name="menu_hide_playing_next">次に再生する曲を非表示</string>
     <string name="menu_fullscreen_player">全画面プレイヤー</string>
     <string name="menu_library">ライブラリ</string>
-    <string name="menu_enter_full_screen">全画面表示にする</string>
+    <string name="menu_enter_full_screen">全画面表示</string>
     <string name="menu_exit_full_screen">全画面表示を終了</string>
     <string name="menu_minimize">最小化</string>
     <string name="menu_zoom">ズーム</string>
@@ -1893,8 +1893,8 @@
     <string name="menu_song">曲</string>
     <string name="menu_stop">停止</string>
     <string name="menu_go_to_current_song">再生中の曲へ移動</string>
-    <string name="menu_set_volume_maximum">音量を最大にする</string>
-    <string name="menu_set_volume_minimum">音量を最小にする</string>
+    <string name="menu_set_volume_maximum">音量を最大</string>
+    <string name="menu_set_volume_minimum">音量を最小</string>
     <string name="menu_shuffle_on">オン</string>
     <string name="menu_shuffle_off">オフ</string>
     <string name="menu_back">戻る</string>
@@ -1904,7 +1904,7 @@
     <string name="menu_share">共有</string>
     <string name="menu_copy_link">リンクをコピー</string>
     <string name="menu_create_station">ステーションを作成</string>
-    <string name="menu_play_next">次の曲として再生</string>
+    <string name="menu_play_next">次に再生</string>
     <string name="menu_add_to_queue">キューに追加</string>
     <string name="menu_show_artist_in_library">ライブラリでアーティストを表示</string>
     <string name="menu_show_album_in_library">ライブラリでアルバムを表示</string>
@@ -2519,7 +2519,7 @@
     <string name="blocked_users">ブロックしたユーザー</string>
     <string name="server">サーバー</string>
     <string name="auto_approve_suggestions">曲の提案を自動承認</string>
-    <string name="leave">退出する</string>
+    <string name="leave">退出</string>
     <string name="room_code">ルームコード</string>
     <string name="create_room">ルームを作成</string>
     <string name="suggest_track">曲を提案</string>
@@ -2861,7 +2861,7 @@
     <string name="ai_setup_language">翻訳先の言語</string>
     <string name="ai_setup_free_facts">無料で、アカウントも不要です。Meldは曲の歌詞をオンラインAIサービスの%1$sに送信し、そのサービスが歌詞を保持する場合があります。</string>
     <string name="ai_setup_openrouter_facts">OpenRouterにログインしています。無料アカウントでは1日に約%1$d回のリクエストが可能で、長い曲では複数回使う場合があります。Meldは曲の歌詞をOpenRouterに送信し、OpenRouterはそれをAI企業に渡します。AI企業が歌詞を保持する場合があります。</string>
-    <string name="ai_setup_turn_on">翻訳をオンにする</string>
+    <string name="ai_setup_turn_on">翻訳をオン</string>
     <string name="ai_setup_checking">動作を確認しています…</string>
     <string name="ai_setup_use_openrouter">代わりにOpenRouterアカウントを使う</string>
     <string name="ai_setup_use_free">アカウント不要の無料サービスを使う</string>
@@ -2931,7 +2931,7 @@
     <string name="wrapped_home_card_dismissed">%1$s Wrappedは12月31日まで統計で確認できます。</string>
     <string name="car_lights_title">カーライト</string>
     <string name="settings_car_lights_overview">Bluetooth経由でMagic CarLightにテーマカラーを送信</string>
-    <string name="car_lights_enable">カーライトを有効にする</string>
+    <string name="car_lights_enable">カーライトをオン</string>
     <string name="car_lights_enable_description">Bluetooth経由でカーライトにテーマカラーを送信</string>
     <string name="car_lights_auto_connect">自動接続</string>
     <string name="car_lights_auto_connect_description">Meldの実行中に、範囲内にある保存済みのライトに接続</string>
@@ -2972,7 +2972,7 @@
     <string name="linux_audio_legacy_fallback">MeldはLinuxで音声にPipeWireを使います。PipeWireを利用できないため、再生には従来の音声出力を使っています。PulseAudioの利用者はそのまま聴くか、PipeWireに切り替えてください。</string>
     <string name="remote_api_title">リモートAPI</string>
     <string name="settings_remote_api_overview">スクリプトやAIアシスタントでプレイリストや再生を管理</string>
-    <string name="remote_api_enable">リモートAPIを有効にする</string>
+    <string name="remote_api_enable">リモートAPIをオン</string>
     <string name="remote_api_summary">スクリプトやAIアシスタントがHTTP経由で曲を検索したり、プレイリストを作成・編集したり、再生を操作したりできます。クライアントごとに専用のアクセストークンが必要です。</string>
     <string name="remote_api_footer">APIはMeldを開いている間だけ動作します。既定では、このデバイスのアプリだけが接続できます。</string>
     <string name="remote_api_failed">リモートAPIを開始できませんでした</string>

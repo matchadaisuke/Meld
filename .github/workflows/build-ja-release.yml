@@ -160,10 +160,13 @@ jobs:
         run: |
           set -euo pipefail
           # Recompute here so this step also works if the build step failed.
-          COUNT="$(python3 - <<'PYEOF'
-          import xml.etree.ElementTree as ET
+          python3 - <<'PYEOF' > "$RUNNER_TEMP/translation-report.txt"
+          import xml.etree.ElementTree as ET, hashlib, json, os
           base = "shared/src/commonMain/composeResources"
-          missing = 0
+          missing, stale = [], []
+          baseline = {}
+          if os.path.exists(".github/ja-source-hashes.json"):
+              baseline = json.load(open(".github/ja-source-hashes.json"))
           for name in ("strings.xml", "strings_meld.xml"):
               en = ET.parse(f"{base}/values/{name}").getroot()
               try:
@@ -174,18 +177,31 @@ jobs:
               for e in en:
                   if e.get("translatable") == "false":
                       continue
-                  if e.get("name") not in ja_keys:
-                      missing += 1
-          print(missing)
+                  key = e.get("name")
+                  if key not in ja_keys:
+                      missing.append(key)
+                  elif key in baseline:
+                      h = hashlib.sha256("".join(e.itertext()).encode()).hexdigest()[:16]
+                      if h != baseline[key]:
+                          stale.append(key)
+          print(len(missing))
+          print(" ".join(missing))
+          print(len(stale))
+          print(" ".join(stale))
           PYEOF
-          )"
+          COUNT="$(sed -n 1p "$RUNNER_TEMP/translation-report.txt")"
+          MISSING_KEYS="$(sed -n 2p "$RUNNER_TEMP/translation-report.txt")"
+          STALE_COUNT="$(sed -n 3p "$RUNNER_TEMP/translation-report.txt")"
+          STALE_KEYS="$(sed -n 4p "$RUNNER_TEMP/translation-report.txt")"
           echo "Untranslated strings: $COUNT" >> "$GITHUB_STEP_SUMMARY"
           TITLE="Untranslated strings"
           EXISTING="$(gh issue list --repo "$GITHUB_REPOSITORY" --state open \
             --search "in:title $TITLE" --json number,title \
             --jq "[.[] | select(.title == \"$TITLE\")][0].number // empty")"
           if [ "$COUNT" -gt 0 ]; then
-            BODY="There are $COUNT untranslated strings (keys present in English resources but missing in values-ja) as of commit $(git rev-parse --short HEAD). They are shown in English until translated. This issue is updated automatically by the build workflow."
+            BODY="There are $COUNT untranslated strings (keys present in English resources but missing in values-ja) as of commit $(git rev-parse --short HEAD). They are shown in English until translated. This issue is updated automatically by the build workflow.
+
+          Keys: $MISSING_KEYS"
             if [ -n "$EXISTING" ]; then
               gh issue edit "$EXISTING" --repo "$GITHUB_REPOSITORY" --body "$BODY"
             else
@@ -194,4 +210,45 @@ jobs:
           elif [ -n "$EXISTING" ]; then
             gh issue close "$EXISTING" --repo "$GITHUB_REPOSITORY" \
               --comment "All strings are translated as of commit $(git rev-parse --short HEAD)."
+          fi
+
+      - name: Record stale translations in an issue
+        if: always()
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          test -f "$RUNNER_TEMP/translation-report.txt" || exit 0
+          STALE_COUNT="$(sed -n 3p "$RUNNER_TEMP/translation-report.txt")"
+          STALE_KEYS="$(sed -n 4p "$RUNNER_TEMP/translation-report.txt")"
+          echo "Stale Japanese translations: $STALE_COUNT" >> "$GITHUB_STEP_SUMMARY"
+          TITLE="Stale Japanese translations"
+          EXISTING="$(gh issue list --repo "$GITHUB_REPOSITORY" --state open --search "in:title $TITLE" --json number,title --jq "[.[] | select(.title == \"$TITLE\")][0].number // empty")"
+          if [ "$STALE_COUNT" -gt 0 ]; then
+            BODY="The English source changed for $STALE_COUNT strings since the Japanese translation was made (commit $(git rev-parse --short HEAD)), so the Japanese may be outdated. After updating the translation, regenerate .github/ja-source-hashes.json. This issue is updated automatically by the build workflow.
+
+          Keys: $STALE_KEYS"
+            if [ -n "$EXISTING" ]; then
+              gh issue edit "$EXISTING" --repo "$GITHUB_REPOSITORY" --body "$BODY"
+            else
+              gh issue create --repo "$GITHUB_REPOSITORY" --title "$TITLE" --body "$BODY"
+            fi
+          elif [ -n "$EXISTING" ]; then
+            gh issue close "$EXISTING" --repo "$GITHUB_REPOSITORY" --comment "No stale translations as of commit $(git rev-parse --short HEAD)."
+          fi
+
+      - name: Record build failure in an issue
+        if: failure()
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          TITLE="Build failure"
+          BODY="Build Japanese APK release failed at commit $(git rev-parse --short HEAD). Run: $GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID"
+          EXISTING="$(gh issue list --repo "$GITHUB_REPOSITORY" --state open --search "in:title $TITLE" --json number,title --jq "[.[] | select(.title == \"$TITLE\")][0].number // empty")"
+          if [ -n "$EXISTING" ]; then
+            gh issue comment "$EXISTING" --repo "$GITHUB_REPOSITORY" --body "$BODY"
+          else
+            gh issue create --repo "$GITHUB_REPOSITORY" --title "$TITLE" --body "$BODY"
           fi

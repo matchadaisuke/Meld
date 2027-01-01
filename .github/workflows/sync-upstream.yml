@@ -17,6 +17,7 @@ jobs:
     runs-on: ubuntu-latest
     permissions:
       contents: write
+      issues: write
     outputs:
       changed: ${{ steps.merge.outputs.changed }}
     steps:
@@ -28,7 +29,7 @@ jobs:
         id: merge
         run: |
           set -euo pipefail
-          JA_PATHS="shared/src/commonMain/composeResources/values-ja/strings.xml shared/src/commonMain/composeResources/values-ja/strings_meld.xml fastlane/metadata/android/ja-JP/title.txt fastlane/metadata/android/ja-JP/short_description.txt fastlane/metadata/android/ja-JP/full_description.txt README.md"
+          JA_PATHS="shared/src/commonMain/composeResources/values-ja/strings.xml shared/src/commonMain/composeResources/values-ja/strings_meld.xml fastlane/metadata/android/ja-JP/title.txt fastlane/metadata/android/ja-JP/short_description.txt fastlane/metadata/android/ja-JP/full_description.txt README.md .github/ja-source-hashes.json"
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git remote add upstream https://github.com/FrancescoGrazioso/Meld.git
@@ -44,12 +45,17 @@ jobs:
             exit 0
           fi
           PRE="$(git rev-parse HEAD)"
-          # -X ours prefers this fork's side in conflicting hunks. The fork only
-          # changes Japanese resources, so conflicts can only occur there.
-          git merge --no-commit --no-ff -X ours "refs/upstream-tags/$TAG" || true
-          # Resolve anything still unmerged in favour of this fork.
+          # Conflict policy: Japanese resources and workflows keep this fork's
+          # version; everything else takes upstream. -X theirs gives upstream
+          # the default, then the fork paths are restored from PRE below.
+          git merge --no-commit --no-ff -X theirs "refs/upstream-tags/$TAG" || true
+          # Resolve anything still unmerged: fork paths ours, the rest theirs.
           git diff --name-only --diff-filter=U | while read -r f; do
-            git checkout --ours -- "$f" || git rm -f -- "$f"
+            case " $JA_PATHS " in
+              *" $f "*) git checkout --ours -- "$f" || git rm -f -- "$f" ;;
+              .github/workflows/*) git checkout --ours -- "$f" || git rm -f -- "$f" ;;
+              *) git checkout --theirs -- "$f" || git rm -f -- "$f" ;;
+            esac
           done
           # Restore the Japanese resources exactly as they were before the merge,
           # even where upstream changes merged cleanly.
@@ -64,6 +70,21 @@ jobs:
           git push origin HEAD:main
           echo "changed=true" >> "$GITHUB_OUTPUT"
 
+      - name: Record sync failure in an issue
+        if: failure()
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          TITLE="Sync failure"
+          BODY="Sync upstream failed at commit $(git rev-parse --short HEAD 2>/dev/null || echo unknown). Run: $GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID"
+          EXISTING="$(gh issue list --repo "$GITHUB_REPOSITORY" --state open --search "in:title $TITLE" --json number,title --jq "[.[] | select(.title == \"$TITLE\")][0].number // empty")"
+          if [ -n "$EXISTING" ]; then
+            gh issue comment "$EXISTING" --repo "$GITHUB_REPOSITORY" --body "$BODY"
+          else
+            gh issue create --repo "$GITHUB_REPOSITORY" --title "$TITLE" --body "$BODY"
+          fi
+
   build:
     needs: sync
     if: needs.sync.outputs.changed == 'true'
@@ -71,5 +92,4 @@ jobs:
       contents: write
       issues: write
     uses: ./.github/workflows/build-ja-release.yml
-    
     secrets: inherit

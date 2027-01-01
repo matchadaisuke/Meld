@@ -95,7 +95,7 @@
     <string name="meld_home_from_listening">再生内容に基づく行</string>
     <string name="meld_home_from_listening_description">ホームには、あなた向けに作成されたミックス、Meldで最もよく再生するアーティストに似たアーティスト、そのアーティストの最近のリリース、一部だけ聴いたアルバムも表示されます。再生履歴はこのデバイスに残ります。Spotifyに問い合わせるのはアーティストについてだけです。</string>
     <string name="meld_spotify_home_only">ホームにはSpotifyだけを表示</string>
-    <string name="meld_spotify_home_only_description">ホームでは、YouTube Musicのおすすめやチップの代わりにSpotifyのフィードが表示されます。スピードダイヤルと最近聴いた曲はそのまま残ります。Spotifyに接続できない場合は、通常のホームが表示されます。</string>
+    <string name="meld_spotify_home_only_description">ホームでは、YouTube Musicのおすすめやチップの代わりにSpotifyのフィードが表示されます。クイックアクセスと最近聴いた曲はそのまま残ります。Spotifyに接続できない場合は、通常のホームが表示されます。</string>
     <string name="meld_spotify_on_home_description">Spotifyのホームフィードが、ホーム画面のほかのセクションの上に表示されます。</string>
     <string name="meld_spotify_new_playlist">新しいSpotifyプレイリスト</string>
     <string name="meld_spotify_sort">並び替え</string>

@@ -293,7 +293,7 @@
     <string name="hide_from_home">ホームで非表示</string>
     <string name="hidden_from_home">%1$sをホームで非表示にしました</string>
     <string name="hidden_home_items">ホームで非表示の項目</string>
-    <string name="hidden_home_items_desc">ホームで非表示にしたアーティストとポッドキャストを表示して、再表示できます。明示的に固定したスピードダイヤルは表示されたままです。</string>
+    <string name="hidden_home_items_desc">ホームで非表示にしたアーティストとポッドキャストを表示して、再表示できます。明示的に固定したクイックアクセスは表示されたままです。</string>
     <string name="hidden_home_items_empty">ホームで非表示の項目はありません</string>
     <string name="show_on_home">ホームに表示</string>
     <string name="show_again">再表示</string>
@@ -1696,11 +1696,11 @@
     <string name="discord_activity_competing">競技中</string>
     <string name="discord_activity_name">アクティビティ名</string>
     <string name="discord_advanced_mode">詳細モード</string>
-    <string name="speed_dial">スピードダイヤル</string>
-    <string name="pin_to_speed_dial">スピードダイヤルに固定</string>
-    <string name="unpin_from_speed_dial">スピードダイヤルの固定を解除</string>
-    <string name="speed_dial_move_earlier">スピードダイヤルで前に移動</string>
-    <string name="speed_dial_move_later">スピードダイヤルで後ろに移動</string>
+    <string name="speed_dial">クイックアクセス</string>
+    <string name="pin_to_speed_dial">クイックアクセスに固定</string>
+    <string name="unpin_from_speed_dial">クイックアクセスの固定を解除</string>
+    <string name="speed_dial_move_earlier">クイックアクセスで前に移動</string>
+    <string name="speed_dial_move_later">クイックアクセスで後ろに移動</string>
     <string name="view_podcast">ポッドキャストを表示</string>
     <string name="auto_playlist">自動プレイリスト</string>
     <string name="restore_confirm_title">バックアップを復元しますか？</string>

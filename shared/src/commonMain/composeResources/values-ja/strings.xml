@@ -24,7 +24,7 @@
     <string name="similar_to">関連</string>
     <string name="new_releases">ニューリリース</string>
     <string name="podcasts_for_you">おすすめのポッドキャスト</string>
-    <string name="recap">リキャップ</string>
+    <string name="recap">ハイライト</string>
     <string name="home_unavailable">ホームを利用できません</string>
     <string name="today">今日</string>
     <string name="yesterday">昨日</string>
@@ -610,7 +610,7 @@
     <string name="android_auto_voice_search_name_conflict_desc">曲名とアーティスト名の両方に一致する名前の場合に、曲を再生するかアーティストの曲を再生するかを選択します。</string>
     <string name="android_auto_voice_search_prefer_song">曲を優先</string>
     <string name="android_auto_voice_search_prefer_artist">アーティストを優先</string>
-    <string name="my_top_100">マイトップ100</string>
+    <string name="my_top_100">トップソング100</string>
     <string name="uploaded_playlist_name">アップロード済み</string>
     <string name="prompt_continue_playback">再生を続ける前に確認</string>
     <string name="resume_on_open_title">閉じたときに音楽を再生していた場合</string>
@@ -1088,7 +1088,7 @@
     <string name="library_cached_songs">キャッシュ済みの曲</string>
     <string name="library_favorite_songs">お気に入りの曲</string>
     <string name="library_offline_songs">オフラインの曲</string>
-    <string name="library_top_songs">よく聴く曲</string>
+    <string name="library_top_songs">トップソング</string>
     <string name="library_uploaded_songs">アップロードした曲</string>
     <string name="listen_together_add_custom_server">カスタムサーバーを追加</string>
     <string name="listen_together_add_queue_title">%1$sを追加しますか？</string>
@@ -1358,7 +1358,7 @@
     </plurals>
     <string name="fonts">フォント</string>
     <string name="liked">高評価済み</string>
-    <string name="my_top">マイトップ</string>
+    <string name="my_top">トップソング</string>
     <string name="cached_playlist">キャッシュ済み</string>
     <string name="cancel">キャンセル</string>
     <string name="show_more">もっと見る</string>
@@ -2101,7 +2101,7 @@
     <string name="liked_songs_subtitle">お気に入りの曲</string>
     <string name="liked_songs_empty">高く評価した曲はありません</string>
     <string name="liked_songs_empty_hint">高評価した曲がここに表示されます。\n曲のハートアイコンをタップすると、高く評価した曲に追加できます。</string>
-    <string name="top_playlist_title">マイトップ100</string>
+    <string name="top_playlist_title">トップソング100</string>
     <string name="top_playlist_subtitle">あなたの再生履歴から</string>
     <string name="top_playlist_empty">まだ曲がありません</string>
     <string name="top_playlist_empty_hint">音楽を再生すると、トップ100が作成されます。</string>
@@ -2513,7 +2513,7 @@
     <string name="leave_room">ルームから退出</string>
     <string name="charts">チャート</string>
     <string name="album_charts">トップアルバム</string>
-    <string name="recap_playlists">振り返りプレイリスト</string>
+    <string name="recap_playlists">ハイライトのプレイリスト</string>
     <string name="apply">適用</string>
     <string name="max_delay">最大遅延：%1$d秒</string>
     <string name="blocked_users">ブロックしたユーザー</string>
@@ -2896,10 +2896,10 @@
     <string name="discord_time_left">残り%1$s</string>
     <string name="discord_position_duration">%1$s / %2$s</string>
     <string name="wrapped">Meld Wrapped</string>
-    <string name="wrapped_short">Wrapped</string>
+    <string name="wrapped_short">まとめ</string>
     <string name="wrapped_cover_heading">再生ボタンを押しましたね。</string>
     <string name="wrapped_time_heading">よく過ごした時間</string>
-    <string name="wrapped_year">%1$s Wrapped</string>
+    <string name="wrapped_year">%1$sのまとめ</string>
     <string name="wrapped_chapter">%1$s/%2$s</string>
     <string name="wrapped_summary">音楽の1年</string>
     <string name="wrapped_empty">今年の再生履歴はまだ保存されていません。音楽を聴くか、YouTubeの履歴を同期するとWrappedを作成できます。</string>

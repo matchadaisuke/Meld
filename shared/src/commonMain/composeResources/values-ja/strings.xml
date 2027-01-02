@@ -699,8 +699,8 @@
     <string name="listenbrainz_user_token">ユーザートークン</string>
     <string name="fetched_lyrics">取得した歌詞</string>
     <string name="clear_fetched_lyrics">取得した歌詞を消去</string>
-    <string name="clear_fetched_lyrics_description">現在のプロバイダーから歌詞を再取得します。自分で入力した歌詞、曲ごとに選んだ歌詞、歌詞のオフセットはそのまま残ります。</string>
-    <string name="clear_fetched_lyrics_confirm">プロバイダーから取得した歌詞をすべて削除しますか？各曲を次に再生するときに再取得されます。</string>
+    <string name="clear_fetched_lyrics_description">現在の提供元から歌詞を再取得します。自分で入力した歌詞、曲ごとに選んだ歌詞、歌詞のオフセットはそのまま残ります。</string>
+    <string name="clear_fetched_lyrics_confirm">提供元から取得した歌詞をすべて削除しますか？各曲を次に再生するときに再取得されます。</string>
     <string name="updates_install_method">アップデートのインストールに使う方法</string>
     <string name="updates_install_method_desc">RootとShizukuは確認なしでアップデートをインストールします。</string>
     <string name="updates_install_method_system">Androidのパッケージインストーラー</string>
@@ -827,7 +827,7 @@
     <string name="lyrics_timing_unsynced">同期なし</string>
     <string name="lyrics_timing_line_synced">行単位で同期</string>
     <string name="lyrics_timing_word_synced">音節単位で同期</string>
-    <string name="lyrics_providers_loading">歌詞プロバイダーを検索中…</string>
+    <string name="lyrics_providers_loading">歌詞の提供元を検索中…</string>
     <string name="use_rounded_rect_play_button">角丸長方形の再生ボタン</string>
     <string name="monochrome_player_controls">モノクロのプレーヤーコントロール</string>
     <string name="monochrome_player_controls_description">テーマカラーの代わりに、ダークモードでは白、ライトモードでは黒のボタンを使います</string>
@@ -936,7 +936,7 @@
     <string name="ai_prompt">プロンプト</string>
     <string name="ai_prompt_line_count_description">任意です。{lineCount}を使うと、プロンプトに入力行数を正確に含めることができます。</string>
     <string name="ai_provider_group_gateways">ゲートウェイ</string>
-    <string name="ai_provider_group_direct">直接接続のプロバイダー</string>
+    <string name="ai_provider_group_direct">直接接続の提供元</string>
     <string name="ai_provider_group_custom">カスタムエンドポイント</string>
     <string name="ai_provider_group_services">翻訳サービス</string>
     <string name="ai_connection">接続</string>
@@ -954,7 +954,7 @@
     <string name="ai_model_load_failed">モデルを読み込めませんでした</string>
     <string name="ai_model_api_key_needed">モデルリストを読み込むにはAPIキーを追加してください</string>
     <string name="ai_model_none_found">検索に一致するモデルはありません</string>
-    <string name="ai_provider_default">プロバイダーの既定値</string>
+    <string name="ai_provider_default">提供元の既定値</string>
     <string name="ai_provider_compatible">%1$s互換</string>
     <string name="ai_provider_keyless">%1$s（キー不要）</string>
     <string name="openrouter_auth_instruction">ブラウザーでOpenRouterに表示された認証コードを貼り付けてください。</string>
@@ -1000,7 +1000,7 @@
     <string name="liquid">リキッド</string>
     <string name="browse">探索</string>
     <string name="cached_audio">キャッシュ済み音声</string>
-    <string name="choose_lyrics">歌詞プロバイダーを選択</string>
+    <string name="choose_lyrics">歌詞提供元を選択</string>
     <string name="clear_recent_from_searches_question">最近の検索から曲を消去しますか？</string>
     <string name="clear_recent_searches_question">最近の検索を消去しますか？</string>
     <string name="clear_recognition_history_description">認識した曲がすべてこのデバイスから削除されます。</string>
@@ -1358,7 +1358,7 @@
     </plurals>
     <string name="fonts">フォント</string>
     <string name="liked">高評価済み</string>
-    <string name="my_top">トップソング</string>
+    <string name="my_top">よく聴いた曲</string>
     <string name="cached_playlist">キャッシュ済み</string>
     <string name="cancel">キャンセル</string>
     <string name="show_more">もっと見る</string>
@@ -1674,7 +1674,7 @@
     </plurals>
     <string name="listen_together_no_blocked_users">ブロック中のユーザーはいません</string>
     <string name="unblock">ブロック解除</string>
-    <string name="ai_provider">プロバイダー</string>
+    <string name="ai_provider">提供元</string>
     <string name="ai_base_url">ベースURL</string>
     <string name="ai_translation_model">翻訳モデル</string>
     <string name="ai_target_language">翻訳先の言語</string>
@@ -2039,7 +2039,7 @@
     <string name="lyrics_menu">歌詞メニュー</string>
     <string name="make_available_offline">オフラインで再生できるようにする</string>
     <string name="media_details">メディアの詳細</string>
-    <string name="no_provider_results_found">プロバイダーの検索結果が見つかりません</string>
+    <string name="no_provider_results_found">提供元の検索結果が見つかりません</string>
     <string name="remove_from_playlist">プレイリストから削除</string>
     <string name="remove_from_saved_podcasts">保存済みポッドキャストから削除</string>
     <string name="romanize_track">この曲をローマ字表記にする</string>

@@ -184,7 +184,7 @@
     <string name="playback_notification_channel_name">再生</string>
     <string name="settings">設定</string>
     <string name="theme_mode">テーマモード</string>
-    <string name="pure_black">ピュアブラック</string>
+    <string name="pure_black">真っ黒</string>
     <string name="lyrics_provided_by">歌詞提供: %1$s</string>
     <string name="lyrics_curated_by">（投稿者: %1$s）</string>
     <string name="lyrics_written_by">作詞: %1$s</string>
@@ -246,7 +246,7 @@
     <string name="youtube_playlists">YouTubeプレイリスト</string>
     <string name="podcasts">ポッドキャスト</string>
     <string name="download_location">ダウンロード先</string>
-    <string name="animated_cover_resolution">アニメーションカバーの画質</string>
+    <string name="animated_cover_resolution">動くジャケットの画質</string>
     <string name="animated_cover_resolution_desc">解像度が1種類のみのクリップは、元の解像度で再生されます</string>
     <string name="animated_cover_resolution_low">低（360p）</string>
     <string name="animated_cover_resolution_medium">中（720p）</string>
@@ -263,10 +263,10 @@
     <string name="youtube_video_canvas">YouTube動画Canvas</string>
     <string name="play_music_videos">ミュージックビデオを再生</string>
     <string name="player_canvas_desc">利用できる場合は、拡張プレーヤーの背景でSpotifyとYouTube Canvasの動画を再生します。ストレージとモバイルデータ通信量を多く使います。</string>
-    <string name="enable_animated_covers">アニメーションカバー</string>
+    <string name="enable_animated_covers">動くジャケット</string>
     <string name="disable_animated_artwork_on_mobile_data">モバイルデータで動くアートワークをオフ</string>
     <string name="disable_animated_artwork_on_mobile_data_desc">モバイルデータ通信時には、アニメーションがキャッシュされている場合でも静止画を表示します</string>
-    <string name="enable_animated_covers_desc">利用可能な場合、SpotifyとApple Musicのアニメーションカバーを表示します。ストレージとモバイルデータの使用量が増えます。</string>
+    <string name="enable_animated_covers_desc">利用可能な場合、SpotifyとApple Musicの動くジャケットを表示します。ストレージとモバイルデータの使用量が増えます。</string>
     <string name="pause_listen_history">再生履歴の記録を停止</string>
     <string name="settings_history_playlists">再生履歴プレイリスト</string>
     <string name="settings_history_playlists_desc">再生履歴から週ごと・月ごとのプレイリストを作成します。自動で更新され、ライブラリに表示されます。</string>
@@ -336,7 +336,7 @@
     <string name="credits_license_name">ライセンス</string>
     <string name="credits_license_desc">MeldはGPL-3.0でライセンスされています</string>
     <string name="credits_collaborators_section">協力者</string>
-    <string name="credits_leads_section">リード</string>
+    <string name="credits_leads_section">開発リード</string>
     <string name="credits_creator_section">作者</string>
     <string name="devmode_already_active">開発者モードはすでに有効です</string>
     <string name="discord_enable_rich_presence">Discord Rich Presence</string>
@@ -379,7 +379,7 @@
     <string name="settings_interface">インターフェース</string>
     <string name="settings_playback">再生</string>
     <string name="settings_player_audio_description">音声、切り替え、キュー</string>
-    <string name="settings_sound">サウンド</string>
+    <string name="settings_sound">音声</string>
     <string name="track_transition_fade_desc">現在の曲から次の曲へ滑らかにフェードします</string>
     <string name="settings_content_title">コンテンツ</string>
     <string name="settings_content_description">言語、表示、探索</string>
@@ -2326,7 +2326,7 @@
     <string name="canvas_source_youtube_music_video">YouTubeミュージックビデオ</string>
     <string name="tempo_and_pitch">再生速度と音程</string>
     <string name="playback_pitch">音程（半音）</string>
-    <string name="varispeed">バリスピード</string>
+    <string name="varispeed">速度調整</string>
     <string name="varispeed_description">テープのように音程を再生速度に連動させて、速くしたり遅くしたりします。</string>
     <string name="audio_track_playback_params">ハードウェア音声処理</string>
     <string name="audio_track_playback_params_description">再生速度にはAndroidのAudioTrackを使用します。音程を変更する場合は、自動的にソフトウェア処理に切り替わります。この設定にはアプリの再起動が必要です。</string>
@@ -2781,9 +2781,9 @@
     <string name="settings_android_auto_overview">車載用プレイリストとクイック追加先</string>
     <string name="settings_about_overview">貢献者、コミュニティのリンク、ライセンス</string>
     <string name="settings_supported_links_overview">Meldで開くYouTubeリンクを選択</string>
-    <string name="settings_equalizer_overview">サウンドプリセット、周波数帯域、プロファイル</string>
+    <string name="settings_equalizer_overview">音声プリセット、周波数帯域、プロファイル</string>
     <string name="settings_fonts_overview">フォントの選択とインポート</string>
-    <string name="settings_artwork_overview">アニメーションカバー、画像の取得元、動画の画質</string>
+    <string name="settings_artwork_overview">動くジャケット、画像の取得元、動画の画質</string>
     <string name="settings_mini_player_overview">レイアウト、カバー、再生ボタン</string>
     <string name="settings_lyrics_sources_overview">歌詞の取得元を有効にして優先順位を設定</string>
     <string name="settings_lyrics_translation_overview">翻訳言語、サービス、モデル</string>

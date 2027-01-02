@@ -184,7 +184,7 @@
     <string name="playback_notification_channel_name">再生</string>
     <string name="settings">設定</string>
     <string name="theme_mode">テーマモード</string>
-    <string name="pure_black">真っ黒</string>
+    <string name="pure_black">ピュアブラック</string>
     <string name="lyrics_provided_by">歌詞提供: %1$s</string>
     <string name="lyrics_curated_by">（投稿者: %1$s）</string>
     <string name="lyrics_written_by">作詞: %1$s</string>
